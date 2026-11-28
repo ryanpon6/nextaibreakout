@@ -360,7 +360,7 @@ HUB_ONLY = [
         "slug": "human-publish-gate",
         "title": "Put a human publish gate in front of the website",
         "section": "safety",
-        "tip": "Unreviewed auto content, including CJK text and unverified ranking blurbs, reached the NAB homepage and daily pages in early November 2026. I stopped the sends and the publishes.",
+        "tip": "Unreviewed auto content, including CJK text and unverified ranking blurbs, reached the NAB homepage and daily pages early in the rebuild. I stopped the sends and the publishes.",
         "how": "I want a publish step in front of the website. Builds should come only from reviewed markdown. Checks should catch CJK unless I've allowlisted it, empty descriptions, and a missing review stamp. Nothing a bot writes should deploy on its own say-so: it needs my OK or a pass from my checker. Taking old daily pages down is not the same as that gate, and the full version isn't built yet.",
         "alt": "Brand card quoting the publish rule: put a human publish gate in front of the website.",
         "slot": "A selfcheck failure example, and a redacted before-shot if one can be published.",
