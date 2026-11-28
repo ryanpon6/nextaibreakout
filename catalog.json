@@ -440,6 +440,17 @@
       "summary": "Grok Bot plans now stretch 11% further and routines get up to 50% more usage, after the team cut model calls on simple, repetitive routine steps.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/SamSokolin/status/2126027973568466949",
       "seq": 1
+    },
+    {
+      "id": "elon-musk-grok-bot-specialized-roles-manager-bot",
+      "date": "2026-11-28",
+      "title": "Elon Musk: give each Grok Bot a specific job, with a manager bot on top",
+      "url": "/blog/elon-musk-grok-bot-specialized-roles-manager-bot/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says to build Grok Bots with specialized roles, like a human company, and have a manager bot oversee and coordinate their work.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2126413886576590925, https://x.com/elonmusk/status/2126428324012446090, https://x.com/elonmusk/status/2126438463520350588",
+      "seq": 1
     }
   ]
 }
