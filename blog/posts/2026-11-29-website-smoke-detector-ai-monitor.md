@@ -4,6 +4,8 @@ description: "A small business can have its website checked on a schedule withou
 date: "2026-11-29"
 status: "published"
 slug: website-smoke-detector-ai-monitor
+image: "/images/blog/website-smoke-detector-ai-monitor.png"
+image_alt: "Navy card reading \"Give your website a smoke detector. Plain checks stay quiet. AI only wakes up when something breaks.\" beside a simple line drawing of a smoke detector with an amber light, NextAiBreakout branding."
 seo_title: "Website Monitoring With AI Agents for Small Business"
 seo_description: "How to set up a quiet website monitor: a plain script checks your site, wakes an AI agent only on a failure, and leaves every content change for you to approve."
 keywords: "website monitoring, AI agents, small business, self-healing software, Google Search Console, prototype first"
