@@ -462,6 +462,17 @@
       "summary": "Elon Musk says to give Grok Bot your hardest jobs, as though you had hired an exceptional employee. Here's what people are handing their bots.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2126964230603612423, https://x.com/elonmusk/status/2127294666638839825, https://x.com/RampCapitalLLC/status/2127224795125207273, https://x.com/biscuitweb/status/2127296547075330162",
       "seq": 1
+    },
+    {
+      "id": "cursor-is-now-grok-build",
+      "date": "2026-12-01",
+      "title": "Cursor is now Grok Build, rewritten to run 3-10x faster",
+      "url": "/blog/cursor-is-now-grok-build/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Cursor is now Grok Build. The team says the rewrite is 3-10x faster and uses less memory, and it reuses the framework Grok Bot is built on.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/poteto/status/2127474814063645003, https://x.com/build/status/2127470300136964424, https://x.com/steipete/status/2127518604203864384, https://x.com/build/status/2127470306210312323",
+      "seq": 1
     }
   ]
 }
