@@ -1,18 +1,18 @@
 ---
 title: "Clean up your computer with Grok Bot: 7 safe prompts"
-description: "Seven copy-paste prompts that have Grok Bot scan first, ask before it deletes, use the Trash and keep an undo list. Includes the 27 GB I freed on my Windows PC."
+description: "Seven copy-paste prompts: scan first, ask before Grok Bot deletes, use Trash or Recycle Bin, keep an undo list. Includes the 27 GB I freed on my Windows PC."
 date: "2026-12-03"
 status: "published"
 slug: clean-up-computer-with-grok-bot
 image: "/images/blog/clean-up-computer-with-grok-bot.png"
-image_alt: "Near-black card reading \"Clean up your computer with Grok Bot\" and \"7 safe prompts\", with three green outlined steps labeled Scan, Ask and Trash joined by arrows, NextAiBreakout branding."
+image_alt: "Near-black card reading \"Clean up your computer with Grok Bot\" and \"7 safe prompts\", with three green outlined steps labeled Scan, Ask, and Trash or Recycle Bin joined by arrows, NextAiBreakout branding."
 seo_title: "Clean Up Your Computer With Grok Bot: 7 Safe Prompts"
-seo_description: "Seven copy-paste prompts that have Grok Bot scan first, ask before it deletes, use the Trash and keep an undo list. Includes the 27 GB I freed on my Windows PC."
+seo_description: "Seven copy-paste prompts: scan first, ask before Grok Bot deletes, use Trash or Recycle Bin, keep an undo list. Includes the 27 GB I freed on my Windows PC."
 keywords: "Grok Bot, clean up computer, free up disk space, AI prompts, Windows, Mac, Trash, Recycle Bin"
 schema: "faq,howto"
 ---
 
-Grok Bot removed Ollama, LM Studio and my local `D:\agents` setup from my Windows PC, and it freed about 27 GB. That's a cleanup where one wrong move would hurt, so I'd only run it in a safe order: look first, ask before every delete, send files to the Trash, and keep a list that lets me undo it. Here are seven prompts that follow that order.
+Grok Bot removed Ollama, LM Studio and my local `D:\agents` setup from my Windows PC, and it freed about 27 GB. That's a cleanup where one wrong move would hurt, so I'd only run it in a safe order: look first, ask before every delete, send files to the Trash or Recycle Bin, and keep a list that lets me undo it. Here are seven prompts that follow that order.
 
 Idea via [@free_ai_guides](https://x.com/free_ai_guides/status/2128232759999254638), who posted a thread of seven cleanup prompts for Grok Bot. The prompts below are written in my own words, and the safety rules are mine.
 
@@ -62,7 +62,7 @@ Find temporary files and caches I could clear: system temp folders, browser cach
 The point is identical content, not similar names. Two files called "report" aren't copies of each other.
 
 ```
-Look through my Documents, Pictures, Downloads and Desktop folders for duplicate files, meaning files with identical content, not just similar names. For each set, show every copy with its path, size and last-modified date, and suggest which one to keep. Delete nothing. After I pick, move the extra copies to the Trash and add them to the undo list.
+Look through my Documents, Pictures, Downloads and Desktop folders for duplicate files, meaning files with identical content, not just similar names. For each set, show every copy with its path, size and last-modified date, and suggest which one to keep. Delete nothing. After I pick, move the extra copies to the Trash or Recycle Bin and add them to the undo list.
 ```
 
 ### 4. Sort Downloads, with an undo list
@@ -86,7 +86,7 @@ List the apps installed on this computer with their sizes and, where the system 
 This is where my 27 GB came from. The big finds are rarely in Downloads.
 
 ```
-Look for big storage hogs people forget about: virtual machines and disk images, old backups, local AI tools and model files, phone backups, and mail attachments or mail caches. For each find, show the path, the size and what created it. Tell me how sure you are that it's safe to remove and what would break if you're wrong. Delete nothing. If I choose an item, copy it to an external drive first, confirm the copy opens, and only then move the original to the Trash.
+Look for big storage hogs people forget about: virtual machines and disk images, old backups, local AI tools and model files, phone backups, and mail attachments or mail caches. For each find, show the path, the size and what created it. Tell me how sure you are that it's safe to remove and what would break if you're wrong. Delete nothing. If I choose an item, copy it to an external drive first, confirm the copy opens, and only then move the original to the Trash or Recycle Bin.
 ```
 
 A word on phone backups: an old backup on your computer can be the only copy of your photos. Check before you say yes.
@@ -106,7 +106,7 @@ Check the timezone on any routine you set up. I [missed a slot once](/tips/check
 - **Count first.** If a list says 4,000 files and you expected 40, stop and ask why.
 - **Look for personal files.** Anything in Documents or Pictures, or in a folder with your name on it, deserves a second read.
 - **Say yes to one batch at a time.** "Yes to groups 1 and 3" is fine. "Yes to everything" isn't a safe answer.
-- **Empty the Trash last,** after you've used the machine for a day or two and nothing has gone missing.
+- **Empty the Trash or Recycle Bin last,** after you've used the machine for a day or two and nothing has gone missing.
 
 I post what I test with Grok Bot on X at [@ryanpon](https://x.com/ryanpon).
 
@@ -114,9 +114,9 @@ I post what I test with Grok Bot on X at [@ryanpon](https://x.com/ryanpon).
 
 ### Is it safe to let Grok Bot delete files on my computer?
 
-It's as safe as the rules you give it. Have it scan first, show a list, wait for your yes and use the Trash, and it can't do much damage. It can still be wrong about what a file is, so read each list and back up anything you can't replace.
+It's as safe as the rules you give it. Have it scan first, show a list, wait for your yes and use the Trash or Recycle Bin, and it can't do much damage. It can still be wrong about what a file is, so read each list and back up anything you can't replace.
 
-### Do I get disk space back as soon as files go to the Trash?
+### Do I get disk space back as soon as files go to the Trash or Recycle Bin?
 
 No. Files in the Trash or Recycle Bin still use space until you empty it. Wait a day or two, check that nothing is missing, then empty it. Files on network drives and many external drives skip the Trash and are gone right away, which is why the ground rules tell Grok Bot to skip them.
 
