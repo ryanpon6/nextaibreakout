@@ -87,7 +87,7 @@ nav#site-nav a:hover,nav#site-nav a[aria-current],.fmeta a:hover{text-decoration
 .say::after{content:"";position:absolute;left:26px;bottom:-13px;width:20px;height:20px;background:var(--paper);border-right:var(--line);border-bottom:var(--line);transform:rotate(45deg) skew(12deg,12deg)}
 
 /* home: hero */
-.hero{position:relative;overflow:hidden}
+.hero{position:relative;overflow:clip}
 .hero .wrap{display:flex;flex-direction:column;gap:20px;padding-top:8px;padding-bottom:60px}
 .art{position:relative;height:clamp(250px,58vw,430px)}
 .art .b1{position:absolute;left:6%;bottom:4%}.art .b2{position:absolute;left:41%;bottom:14%}.art .b3{position:absolute;right:5%;bottom:2%}
@@ -160,7 +160,8 @@ nav#site-nav a:hover,nav#site-nav a[aria-current],.fmeta a:hover{text-decoration
 .posts i{grid-column:2;grid-row:1/span 3;font-style:normal;font-weight:700;font-size:22px}
 
 /* home: proof with a rubber stamp */
-.proof{position:relative;overflow:hidden}
+/* clip, not hidden: hidden made this section a view() scrollport and froze the "in a day" loop off-screen */
+.proof{position:relative;overflow:clip}
 .proof>.wrap{flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px 56px;padding-bottom:16px}
 .badge{position:relative;flex:none;width:min(290px,72%);aspect-ratio:1;display:grid;place-items:center}
 .badge .shape{inset:0;background:var(--och);border-radius:50%}
@@ -238,7 +239,8 @@ body>footer>*{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:2
 @keyframes drift2{to{transform:translate(0,-60%) rotate(14deg) scale(1.15)}}
 @keyframes drift3{to{transform:translate(46%,34%) rotate(26deg)}}
 .steps path{animation:linedraw linear both;animation-timeline:view();animation-range:cover 15% cover 70%}
-h2 .circ path{animation:linedraw linear both;animation-timeline:view();animation-range:entry 60% cover 35%}
+/* draw while the circled words enter, so a tall heading is not left half-drawn while you read it */
+h2 .circ path{animation:linedraw linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
 @keyframes linedraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .stamp{animation:stampin linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
 @keyframes stampin{from{opacity:0;transform:scale(2.8) rotate(-34deg)}}
