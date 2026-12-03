@@ -4,3 +4,6 @@
 /grok-bot      /tips/    301
 /grok-bot/     /tips/    301
 /rss.xml       /feed.xml 301
+# Claude Tips section removed (site is Grok Bot only). Closest Grok page is the tips index.
+/claude    /tips/ 301
+/claude/   /tips/ 301

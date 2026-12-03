@@ -79,15 +79,15 @@ LEFTOVERS = (
 )
 # 'Gavin' must never appear. 'data.json' must not be linked from HTML/llms/sitemap.
 KEEP_PREFIXES = ("https://nextaibreakout.com/", "https://nextaibreakout.com/about",
-                 "https://nextaibreakout.com/tips/", "https://nextaibreakout.com/claude/",
+                 "https://nextaibreakout.com/tips/",
                  "https://nextaibreakout.com/blog/")
 kept = ("index.html", "about.html", "404.html", "llms.txt", "robots.txt", "sitemap.xml",
-        "feed.xml", os.path.join("claude", "index.html"), os.path.join("tips", "index.html"),
+        "feed.xml", os.path.join("tips", "index.html"),
         os.path.join("blog", "index.html"))
 for rel in kept:
     fp = os.path.join(D, rel)
     if not os.path.isfile(fp):
-        if rel in ("index.html", "about.html", os.path.join("claude", "index.html"), os.path.join("tips", "index.html"), "sitemap.xml", "llms.txt"):
+        if rel in ("index.html", "about.html", os.path.join("tips", "index.html"), "sitemap.xml", "llms.txt"):
             F(rel, "missing from build")
         continue
     raw = open(fp, encoding="utf-8").read()
@@ -101,8 +101,6 @@ for rel in kept:
             F(rel, "homepage canonical missing")
         if rel == "about.html" and 'rel="canonical" href="https://nextaibreakout.com/about"' not in raw:
             F(rel, "about canonical missing")
-        if rel == os.path.join("claude", "index.html") and 'rel="canonical" href="https://nextaibreakout.com/claude/"' not in raw:
-            F(rel, "claude canonical missing")
     if "data.json" in raw and rel != "robots.txt":
         F(rel, "links to or mentions data.json")
 
@@ -112,7 +110,6 @@ for loc in re.findall(r"<loc>([^<]+)</loc>", sm):
         "https://nextaibreakout.com/",
         "https://nextaibreakout.com/about",
         "https://nextaibreakout.com/tips/",
-        "https://nextaibreakout.com/claude/",
         "https://nextaibreakout.com/blog/",
     )):
         F("sitemap.xml", f"unexpected URL {loc}")

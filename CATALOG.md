@@ -3,9 +3,7 @@
 `catalog.json` is the source of truth for dated lists on this site:
 
 - the homepage latest Grok Bot tips (up to 3, newest first)
-- the homepage latest Claude Tips (up to 3, or fewer if that is all that exists — never empty slots)
 - the dated list of every Grok Bot tip on `/tips/`
-- the dated list of every Claude tip on `/claude/`
 
 Tip *bodies* still live in `tips.py`. Blog posts still live in `blog/posts/`. The catalog only stores listing metadata so a daily news auto-post can append one row and the lists update on the next build.
 
@@ -54,7 +52,7 @@ Then run the normal default build (`python3 build.py && python3 cjkcheck.py dist
 ## What shows up where
 
 - Grok tip lists and the Grok homepage strip: `kind=grok` and `type=tip`.
-- Claude tip lists and the Claude homepage strip: `kind=claude` and `type=tip`.
+- `kind=claude` is kept only so Claude *news* posts (`type=news`) can be registered. There is no Claude Tips section: `/claude/` was removed and 301s to `/tips/`.
 - `type=news` is reserved for a news list or strip. There is no news section on the site until at least one news entry exists (rule 19: no empty slots). When you append the first news row, add the list in the same Bot Cut-outs pattern as "Latest posts" (see `DESIGN.md`).
 
 Existing URLs stay as they are. A news page should pick a new path (`/news/<slug>/` is the expected shape) and 301 only if an old path is retired.

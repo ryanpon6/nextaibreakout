@@ -141,7 +141,7 @@ def apply(DIST, t):
             # the per-post card gets its own alt text (the site default alt describes the default image)
             h = h.replace(f'<meta property="og:image:alt" content="{e(B.OG_ALT)}">', f'<meta property="og:image:alt" content="{e(p.get("image_alt") or p["title"])}">', 1)
         write(DIST, f"blog/{p['slug']}/index.html", h)
-    desc = f"Guides I write, including a Claude Code guide, plus daily Grok Bot news posts checked by an automated gate."
+    desc = f"Guides I write, plus daily Grok Bot news posts checked by an automated gate."
     lis = "".join(f'<li><a href="/blog/{p["slug"]}/">{e(p["title"])}</a><p class="dim"><time class="vh" datetime="{p["date"]}"></time>{e(p["description"])}</p></li>' for p in ps)
     j = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog/", "description": desc,
          "blogPost": [{"@type": "BlogPosting", "headline": p.get("seo_title") or p["title"], "url": f"{SITE}/blog/{p['slug']}/", "datePublished": p["date"]} for p in ps]},

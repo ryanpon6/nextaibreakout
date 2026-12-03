@@ -56,7 +56,7 @@ Two helpers in `build.py`, used on every page:
 - `circ("words")`: draws a red hand-drawn loop around the key words of a title. The loop draws itself on load
   (page titles) or as it scrolls in (section titles). Pass 1 to 3 short words; they never wrap.
 - `peek_h1(inner_html, WHO)`: wraps the page `<h1>` with a bot head peeking off the top-right corner.
-  `WHO` is `LEAD_BOT` (About, tips hub), `CHECKER_BOT` (each tip, 404) or `SPECIALIST_BOT` (Claude, blog).
+  `WHO` is `LEAD_BOT` (About, tips hub), `CHECKER_BOT` (each tip, 404) or `SPECIALIST_BOT` (blog).
 
 Rules: circle one phrase per title, never more. Circle the word a reader would search for or the payoff
 ("Grok Bot tips", "in a day", "this site."). Tip and blog post titles get the peeking bot but no circle, because
@@ -97,7 +97,7 @@ animations cannot leave the hero hidden.
 
 **A tip:** add it to `TIPS` (own page) or `HUB_ONLY` (hub only) in `tips.py`, with `PROS_CONS`, `CAPTIONS` and a
 card image as today, and add a row to `catalog.json` with the real publish date (see `CATALOG.md`). Homepage
-counts, the latest-3 strips, the dated lists on `/tips/` and `/claude/`, and topic stickers update from that
+counts, the latest-3 strips, the dated list on `/tips/`, and topic stickers update from that
 catalog and from `tips.py`. Never type a count, and never invent a date.
 
 **A news post:** write the page, then append a `type: news` row to `catalog.json` as described in `CATALOG.md`.

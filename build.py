@@ -9,7 +9,7 @@ def re_strip(s): return _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "
 SITE = "https://nextaibreakout.com"; BRAND = "NextAiBreakout"; TAG = "Grok Bot tips, with the real build behind each one."
 OG_DEFAULT = "/og-default.jpg"
 OG_ALT = "GROK BOT TIPS & TRICKS, nextaibreakout.com, with a white robot figurine"
-DESC = "Grok Bot and Claude tips I've tested, plus daily AI news, with sources."
+DESC = "Grok Bot tips I've tested, plus daily AI news, with sources."
 X_URL = "https://x.com/ryanpon"; X_HANDLE = "@ryanpon"
 H1_TEXT = "Grok Bot tips from a fleet that actually ran."
 # One <h1>, three lines. Each line slides up on load (style.css: .hero h1 .ln). Crawlers read it as one sentence.
@@ -127,10 +127,10 @@ def head(title, desc, path, root="", extra=""):
 <link rel="icon" href="/favicon.svg?v={ICON_VER}" type="image/svg+xml"><link rel="icon" href="/favicon.png?v={ICON_VER}" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.ico?v={ICON_VER}" sizes="16x16 32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v={ICON_VER}" sizes="180x180">{FONTS}<link rel="stylesheet" href="/style.css?v={VER}">{labscss}{extra}{MENU_JS}{SCROLL_JS}</head><body>
 <header class="top"><a class="brand" href="/" aria-label="{BRAND} home">{NAVWORD}</a>
 <div class="acts"><a class="ghost xf" href="{X_URL}" rel="me noopener" target="_blank" aria-label="Follow on X">{XICON}<span>Follow</span></a><button class="ib nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">{MENU}{CLOSE}</button></div>
-<nav id="site-nav" aria-label="Primary"><a href="/tips/">Grok Bot Tips</a><a href="/claude/">Claude Tips</a><a href="/blog/">Blog</a><a href="/about">About</a></nav></header>"""
+<nav id="site-nav" aria-label="Primary"><a href="/tips/">Grok Bot Tips</a><a href="/blog/">Blog</a><a href="/about">About</a></nav></header>"""
 
 def foot(year, root=""):
-    return f"""<footer><div class="fbase"><span>© {year} NextAiBreakout.com. {TAG}</span><span class="fmeta"><a href="/tips/">Grok Bot Tips</a><a href="/claude/">Claude Tips</a><a href="/blog/">Blog</a><a href="/about">About</a><a href="{X_URL}" rel="me noopener" target="_blank">X {X_HANDLE}</a></span></div></footer>"""
+    return f"""<footer><div class="fbase"><span>© {year} NextAiBreakout.com. {TAG}</span><span class="fmeta"><a href="/tips/">Grok Bot Tips</a><a href="/blog/">Blog</a><a href="/about">About</a><a href="{X_URL}" rel="me noopener" target="_blank">X {X_HANDLE}</a></span></div></footer>"""
 
 def row(i, n):
     return f"""<tr data-src="{i['source']}" data-tag="{i['tag']}"><td class="rk">{n}</td>
@@ -178,16 +178,15 @@ def og_brand():
 
 
 HOME_TITLE = "Grok Bot tips with real builds | NextAiBreakout"
-HOME_DESC = "Grok Bot and Claude tips I've tested, plus daily AI news, with sources."
+HOME_DESC = "Grok Bot tips I've tested, plus daily AI news, with sources."
 ABOUT_TITLE = "About this site | NextAiBreakout"
-ABOUT_DESC = "Why I built NextAiBreakout: I'm not a coder, I run a company, and I only publish Grok Bot and Claude tips I've tested and can prove."
+ABOUT_DESC = "Why I built NextAiBreakout: I'm not a coder, I run a company, and I only publish Grok Bot tips I've tested and can prove."
 LLMS = """# NextAiBreakout
-> Grok Bot tips with the real build behind each one. A separate Claude Tips index.
+> Grok Bot tips with the real build behind each one.
 
 ## Site
 - [Home](https://nextaibreakout.com/)
 - [Grok Bot Tips](https://nextaibreakout.com/tips/)
-- [Claude Tips](https://nextaibreakout.com/claude/)
 - [Blog](https://nextaibreakout.com/blog/)
 - [About](https://nextaibreakout.com/about)
 
@@ -204,7 +203,6 @@ def home_page(year):
     all_tips = list(T.TIPS) + list(T.HUB_ONLY)
     n_all, n_full = len(all_tips), len(T.TIPS)
     grok_latest = C.latest(3, kind="grok", type="tip")
-    claude_latest = C.latest(3, kind="claude", type="tip")
     topics = "".join(
         f'<a href="/tips/#sec-{e(k)}">{e(label)} <span>{n}</span></a>'
         for k, label in T.SECTIONS
@@ -212,7 +210,7 @@ def home_page(year):
     )
     # Latest blog posts (newest three). Hidden when there are none.
     # If a post is already in a tip strip, don't list it again; drop the section if that leaves it empty.
-    already = {e["url"] for e in grok_latest + claude_latest}
+    already = {e["url"] for e in grok_latest}
     posts = [p for p in BL.posts() if f"/blog/{p['slug']}/" not in already][:3]
     post_html = "".join(
         f'<li><a href="/blog/{e(p["slug"])}/"><time class="vh" datetime="{e(p["date"])}"></time>'
@@ -230,17 +228,11 @@ def home_page(year):
                "publisher": {"@id": SITE + "/#org"}}
     org = dict(org, **{"@id": SITE + "/#org"})
     graph = [website, org, C.item_list("Latest Grok Bot tips", grok_latest)]
-    if claude_latest:
-        graph.append(C.item_list("Latest Claude Tips", claude_latest))
     extra = ld({"@context": "https://schema.org", "@graph": graph})
     grok_sec = f"""<section class="sec" id="start" aria-labelledby="h-start"><div class="wrap">
 <div class="sh rv"><h2 id="h-start">Latest {circ("Grok Bot tips.")}</h2><a class="more" href="/tips/">See all Grok Bot tips</a></div>
 {C.listing_html(grok_latest, "rv")}
 </div></section>"""
-    claude_sec = f"""<section class="sec" id="claude-tips" aria-labelledby="h-claude"><div class="wrap">
-<div class="sh rv"><h2 id="h-claude">Latest {circ("Claude Tips.")}</h2><a class="more" href="/claude/">See all Claude Tips</a></div>
-{C.listing_html(claude_latest, "rv")}
-</div></section>""" if claude_latest else ""
     return head(HOME_TITLE, HOME_DESC, "/", "/", extra) + f"""<main class="home">
 <section class="hero" id="top"><div class="wrap">
 <div class="art" aria-hidden="true">
@@ -272,7 +264,6 @@ def home_page(year):
 </ol></div>
 </div></section>
 {grok_sec}
-{claude_sec}
 {posts_sec}
 <section class="sec proof" aria-labelledby="h-proof"><div class="wrap">
 <div class="badge" aria-hidden="true"><div class="shape"></div><div class="dots"></div><p class="stamp">1 day</p></div>
@@ -288,9 +279,6 @@ def home_page(year):
 <nav class="stickers rv" aria-label="Tips by topic">{topics}</nav>
 </div></section>
 <section class="sec"><div class="wrap duo">
-<div class="card rv"><h2>Using Claude too? That has its own page.</h2>
-<p>This site is Grok Bot first. I'm not going to mix both tools into every tip. Claude Tips is a separate list, including the older guide on using Claude Code to debloat an Android TV, carefully.</p>
-<a class="more" href="/claude/">See all Claude Tips</a></div>
 <div class="card dark rv"><span class="perch">{bot(cls="wave", c="var(--och)", a="var(--red)")}</span>
 <h2>Follow the build on X.</h2>
 <p>I post Grok Bot tips and builds on X.</p>
@@ -318,12 +306,12 @@ def about_page(year):
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">About</span></nav>
 {peek_h1("About " + circ("this site."), LEAD_BOT)}
 <p class="note" style="margin:0 0 18px">a regular user, not a coder</p>
-<p>NextAiBreakout is a Grok Bot tips site, with the real build behind each tip. Claude Tips has its own page.</p>
+<p>NextAiBreakout is a Grok Bot tips site, with the real build behind each tip.</p>
 
 <h2>Why I {circ("built this")}</h2>
 <p>I have always loved computers, AI, and code. I am not a coder. I run my own company, and I built this website while automating my work with Grok and other AI tools.</p>
 <p>That is the point of the site. I am a regular user, and I can still produce work that companies pay specialists to do. I replaced about 10 years of Squarespace by building my company site myself. My brother and I built an Android app in a day with a team of Grok Bots.</p>
-<p>I hope it gets you to try it. You may build something you did not think you could, with Grok and with Claude.</p>
+<p>I hope it gets you to try it. You may build something you did not think you could, with Grok.</p>
 
 <h2>Why keep it {circ("updated")}</h2>
 <p>AI moves fast. New releases keep landing, and it gets overwhelming. I wanted one place that keeps up without the noise.</p>
@@ -333,7 +321,7 @@ def about_page(year):
 <p>Every tip comes from work I actually ran. You get the problem, how I did it, and what happened. A screenshot goes up when I have one that's safe to show. If I don't have those, the tip stays off the site.</p>
 <p>I talk to one lead bot. A Quality Checker reviews work before it reaches me. Daily news posts publish once an automated gate passes them. Other posts publish on a schedule after my checker bot reviews them. Sends, spending and sign-ins still wait for my OK.</p>
 <p>This site no longer ranks AI repos, models, or packages by hourly velocity.</p>
-<p><a href="/tips/">See all Grok Bot tips</a> · <a href="/claude/">See all Claude Tips</a> · <a href="/blog/">See the blog</a></p>
+<p><a href="/tips/">See all Grok Bot tips</a> · <a href="/blog/">See the blog</a></p>
 <p class="follow-p">Follow along on X: <a href="{X_URL}" rel="me noopener" target="_blank">{X_HANDLE}</a>.</p>
 </main>"""
     return head(ABOUT_TITLE, ABOUT_DESC, "/about", "/", ld(graph)) + body + foot(year) + "</body></html>"
@@ -400,7 +388,7 @@ def main():
     og_brand()
     if not os.path.exists(os.path.join(DIST, "og-default.jpg")):
         og_brand()
-    sitemap_urls = [("/", day, "weekly"), ("/about", day, "monthly"), ("/claude/", day, "monthly")]
+    sitemap_urls = [("/", day, "weekly"), ("/about", day, "monthly")]
     open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(
@@ -420,8 +408,6 @@ def main():
     tips.apply(DIST, t)
     import blog
     blog.apply(DIST, t)
-    import claude
-    claude.apply(DIST, t)
     # Site feed at /feed.xml (same items as the blog feed; no hourly ranking items).
     blog_rss = os.path.join(DIST, "blog", "rss.xml")
     if os.path.isfile(blog_rss):

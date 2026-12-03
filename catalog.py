@@ -1,8 +1,7 @@
 """Dated listing catalog for nextaibreakout.com.
 
 This is the source of truth for homepage latest-N strips and the dated
-Grok / Claude tip lists. Tip *bodies* still live in tips.py (and the
-Claude notes on /claude/); news auto-posts should append here so those
+Grok tip list. Tip *bodies* still live in tips.py; news auto-posts should append here so those
 lists update on the next build. See CATALOG.md.
 """
 from __future__ import annotations
