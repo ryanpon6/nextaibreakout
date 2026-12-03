@@ -398,7 +398,7 @@ START_HERE = (
     ("talk-to-one-lead-bot", "I talk to one lead bot, and it routes work to the specialists."),
     ("drafts-only-approval", "My queued X tip posts go out on a schedule after my checker bot reviews them."),
     ("quality-checker-before-it-reaches-you", "A Quality Checker bot reviews work before it reaches me. Small issues get cleaned up, and real risks get held."),
-    ("approve-spend-and-credentials", "Spending and credentials stay on a one-tap approval. I still press the button."),
+    ("light-pass-then-full-review", "Now drafts get one light pass, and the full review happens once, on the final version, before anything goes public."),
     ("watch-usage-pause-routines", "I watch the meter and pause routines before they all crash."),
 )
 
