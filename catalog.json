@@ -222,6 +222,17 @@
       "source": "First added in git commit a7fdbdf on 2026-11-12 (America/Halifax, UTC-4), \"Tips preview: hub-only anchors, --accent variable, gold default\", later the same morning as the 14 tip pages."
     },
     {
+      "id": "claude-code-android-tv-debloat",
+      "date": "2026-10-19",
+      "title": "AI didn't invent Android TV debloating, but one repo says it's now a 15-minute job",
+      "url": "/blog/claude-code-android-tv-debloat/",
+      "kind": "claude",
+      "type": "tip",
+      "summary": "People are using Claude Code to disable bloat and home-screen ad rows on Android and Google TVs over ADB. What it does, what it doesn't, and how to do it safely.",
+      "seq": 1,
+      "source": "Blog front matter date: 2026-10-19. First published in git commit ace6dcc on 2026-10-19 (America/Edmonton, UTC-6), \"Blog: publish 'Claude Code Android TV debloat' post\"."
+    },
+    {
       "id": "open-with-a-hook-line",
       "date": "2026-11-14",
       "title": "Open every post with a hook line",
