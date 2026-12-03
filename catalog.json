@@ -217,7 +217,7 @@
       "url": "/tips/#human-publish-gate",
       "kind": "grok",
       "type": "tip",
-      "summary": "Unreviewed auto content, including CJK text and unverified ranking blurbs, reached the NAB homepage and daily pages in early November 2026.",
+      "summary": "Unreviewed auto content, including CJK text and unverified ranking blurbs, once reached the NAB homepage and daily pages.",
       "seq": 6,
       "source": "First added in git commit a7fdbdf on 2026-11-12 (America/Halifax, UTC-4), \"Tips preview: hub-only anchors, --accent variable, gold default\", later the same morning as the 14 tip pages."
     },
