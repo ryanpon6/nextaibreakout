@@ -7,3 +7,6 @@
 # Claude Tips section removed (site is Grok Bot only). Closest Grok page is the tips index.
 /claude    /tips/ 301
 /claude/   /tips/ 301
+# Claude Code Android TV post (the only Claude tip) removed with the section.
+/blog/claude-code-android-tv-debloat    /tips/ 301
+/blog/claude-code-android-tv-debloat/   /tips/ 301

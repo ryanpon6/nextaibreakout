@@ -61,4 +61,4 @@ Existing URLs stay as they are. A news page should pick a new path (`/news/<slug
 
 - 14 Grok tip pages: 2026-11-12, first added in commit `803137e`.
 - 6 hub-only Grok tips: 2026-11-12, first added in commit `a7fdbdf`.
-- Claude Code Android TV guide: 2026-10-19, blog front matter and commit `ace6dcc`. The live URL stays `/blog/claude-code-android-tv-debloat/`.
+- The Claude Code Android TV guide (2026-10-19, `/blog/claude-code-android-tv-debloat/`) was removed with the Claude Tips section and 301s to `/tips/`.
