@@ -4,8 +4,8 @@ description: "Seven copy-paste prompts: scan first, ask before Grok Bot deletes,
 date: "2026-12-03"
 status: "published"
 slug: clean-up-computer-with-grok-bot
-image: "/images/blog/clean-up-computer-with-grok-bot.png"
-image_alt: "Near-black card reading \"Clean up your computer with Grok Bot\" and \"7 safe prompts\", with three green outlined steps labeled Scan, Ask, and Trash or Recycle Bin joined by arrows, NextAiBreakout branding."
+image: "/images/blog/clean-up-computer-with-grok-bot-v2.png"
+image_alt: "Pale cut-out card reading \"Clean up your computer with Grok Bot\" and a red handwritten \"7 safe prompts\", with three paper steps labeled Scan, Ask, and Trash or Recycle Bin joined by arrows, NextAiBreakout branding."
 seo_title: "Clean Up Your Computer With Grok Bot: 7 Safe Prompts"
 seo_description: "Seven copy-paste prompts: scan first, ask before Grok Bot deletes, use Trash or Recycle Bin, keep an undo list. Includes the 27 GB I freed on my Windows PC."
 keywords: "Grok Bot, clean up computer, free up disk space, AI prompts, Windows, Mac, Trash, Recycle Bin"
