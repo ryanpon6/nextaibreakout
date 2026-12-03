@@ -43,8 +43,14 @@ def md(text):
         nonlocal lst
         if para: out.append("<p>" + inline(" ".join(para)) + "</p>"); para.clear()
         if lst: out.append(f"</{lst}>"); lst = None
+    fence = None
     for ln in text.splitlines():
         s = ln.strip()
+        if fence is not None:  # fenced block: copyable prompt text, kept verbatim
+            if s.startswith("```"): out.append('<pre class="prompt" tabindex="0"><code>' + e("\n".join(fence), quote=False) + "</code></pre>"); fence = None
+            else: fence.append(ln.rstrip())
+            continue
+        if s.startswith("```"): flush(); fence = []; continue
         h = re.match(r"(#{1,6})\s+(.*)", s); ul = re.match(r"[-*]\s+(.*)", s); ol = re.match(r"\d+\.\s+(.*)", s)
         bq = re.match(r">\s?(.*)", s)
         if not s: flush()
@@ -63,6 +69,30 @@ def md(text):
             if lst: flush()
             para.append(s)
     flush(); return "\n".join(out)
+
+PRE_CSS = ("<style>.post pre.prompt{margin:14px 0 26px;padding:16px 18px;background:var(--paper);border:var(--line);border-radius:14px;overflow-x:auto;"
+           "white-space:pre-wrap;overflow-wrap:anywhere}.post pre.prompt code{display:block;padding:0;border:0;background:none;font-size:15px;line-height:1.55;user-select:all}</style>")
+
+def plain(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+def faq_howto(body, title, kinds):
+    """Optional JSON-LD from the post body: FAQPage (## FAQ, ### question, answer paragraphs) and HowTo (### N. step + first paragraph) when schema: lists them."""
+    out = []; secs = re.split(r"(?m)^##\s+", body)
+    for sec in secs[1:]:
+        head, _, rest = sec.partition("\n")
+        items = []
+        for chunk in re.split(r"(?m)^###\s+", rest)[1:]:
+            q, _, a = chunk.partition("\n"); items.append((q.strip(), a))
+        if "faq" in kinds and head.strip().lower() == "faq" and items:
+            out.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(md(a))}} for q, a in items]})
+        if "howto" in kinds and re.search(r"\b\d+\s+prompts", head.strip(), re.I) and items:
+            steps = []
+            for q, a in items:
+                parts = a.split("```"); step = plain(md(parts[0]))
+                if len(parts) > 1: step += " Prompt: " + " ".join(parts[1].split())
+                steps.append({"@type": "HowToStep", "position": len(steps) + 1, "name": re.sub(r"^\d+\.\s*", "", q), "text": step})
+            out.append({"@type": "HowTo", "name": title, "step": steps})
+    return out
 
 def posts():
     ps = [parse(p) for p in sorted(glob.glob(os.path.join(POSTS, "*.md")))]
@@ -94,6 +124,8 @@ def apply(DIST, t):
              **({"keywords": [k.strip() for k in p["keywords"].split(",")]} if p.get("keywords") else {})},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}, {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]}
+        kinds = {k.strip() for k in p.get("schema", "").split(",") if k.strip()}
+        if kinds: j["@graph"][1:1] = faq_howto(p["body"], p["title"], kinds)
         img = p.get("image")  # optional per-post share card (news posts); falls back to the default share image
         if img:
             j["@graph"][0]["image"] = SITE + img
@@ -102,6 +134,7 @@ def apply(DIST, t):
                 f'<article>{B.peek_h1(e(p["title"]), B.SPECIALIST_BOT)}<p class="meta"><time class="vh" datetime="{p["date"]}"></time>{BRAND}</p>\n'
                 + (f'<figure class="lead-img"><img src="{e(img)}" alt="{e(p.get("image_alt") or p["title"])}" width="1200" height="630"></figure>\n' if img else "")
                 + f'{md(p["body"])}\n</article></main>')
+        if "<pre " in main: extra += PRE_CSS
         h = page(title, desc, path, extra, main, year, "article")
         if img:
             h = h.replace(f'content="{SITE}{B.OG_DEFAULT}"', f'content="{SITE}{img}"')
