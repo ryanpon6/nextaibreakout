@@ -250,6 +250,8 @@ h2 .circ path{animation:linedraw linear both;animation-timeline:view();animation
 .sj .stamp{transition:opacity .5s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}.sj .stamp:not(.in){opacity:0;transform:scale(2.8) rotate(-34deg)}
 .sj .badge .shape{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.sj .badge .shape:not(.in){transform:scale(.25)}
 .sj .steps path{transition:stroke-dashoffset 1.8s ease}.sj .steps:not(.in) path{stroke-dashoffset:1}
+/* h2 loops on browsers without scroll-driven animation (Firefox, Safari before 26): the on-load draw would finish off-screen, so hold the loop undrawn until the heading scrolls in (.in is added by SCROLL_JS) */
+.sj h2 .circ path{animation:none;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-out .15s}.sj h2 .circ.in path{stroke-dashoffset:0}
 @view-transition{navigation:auto}
 
 /* phones */
@@ -268,6 +270,11 @@ html{scroll-behavior:auto}
 .bot,.bant,.bot.wave .barm.r,.tipc:hover .barm.r,.morph1,.morph2,.tape div,.ptitle>.bhead,.stickers a:hover,.art .b1,.art .b2,.art .b3,.badge .shape{animation:none!important}
 .hero h1 .ln>span,.fade,.pop{opacity:1;transform:none;animation:none}
 .squig path{stroke-dashoffset:0;animation:none}
+/* loops show fully drawn, and the tape becomes a static, readable strip (one copy, wrapped) instead of a half-cut line that never moves */
+.circ path,h2 .circ path,.sj h2 .circ path{animation:none!important;transition:none!important;stroke-dashoffset:0!important}
+.tape{white-space:normal;text-align:center}
+.tape div{width:auto;justify-content:center;flex-wrap:wrap;padding:0 22px}
+.tape span+span{display:none}.tape span{padding-right:0}
 .rv,.stamp{animation-name:softin}
 .tipc,.tipc .peek{transition:none}
 .sj .rv:not(.in){transform:none}.sj .stamp:not(.in){transform:rotate(-9deg)}.sj .badge .shape:not(.in){transform:none}

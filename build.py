@@ -79,7 +79,7 @@ SCROLL_JS = ("<script>(function(){var d=document.documentElement;"
              "if(!window.CSS||!CSS.supports||CSS.supports('animation-timeline: view()')||!('IntersectionObserver' in window))return;"
              "d.classList.add('sj');document.addEventListener('DOMContentLoaded',function(){"
              "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});"
-             "document.querySelectorAll('.rv,.stamp,.badge .shape,.steps').forEach(function(n){io.observe(n)})})})();</script>")
+             "document.querySelectorAll('.rv,.stamp,.badge .shape,.steps,h2 .circ').forEach(function(n){io.observe(n)})})})();</script>")
 
 def fit(s, n):
     """Trim to n characters on a word boundary (titles/descriptions that Google would otherwise cut off)."""
