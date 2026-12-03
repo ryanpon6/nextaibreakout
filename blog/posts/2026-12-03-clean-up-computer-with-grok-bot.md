@@ -23,7 +23,7 @@ What Grok Bot removed was my local AI setup:
 - **Ollama and LM Studio**, two apps for running AI models on your own computer.
 - **My `D:\agents` folder**, which held the qwen3 and nomic models, Open WebUI, n8n and Docker data.
 
-Together that freed about 27 GB. Docker Desktop stayed installed, but it's empty now. Big local AI tools are a good example of hidden bloat. Model files alone can run to many gigabytes each, and nothing warns you when they pile up.
+Together that freed about 27 GB. Docker Desktop stayed installed, but it's empty now. Before it touched anything, it listed what it found with sizes, like 2.8 GB for the Ollama app plus 8.9 GB of models and 0.7 GB for LM Studio plus 2.7 GB, and asked me to pick: just Ollama and LM Studio, everything in `D:\agents` too, or nothing. I picked everything. Big local AI tools are a good example of hidden bloat. Model files alone can run to many gigabytes each, and nothing warns you when they pile up.
 
 ## Before you start
 
