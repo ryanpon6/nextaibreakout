@@ -1,5 +1,5 @@
 /**
- * Retire old ranking-product paths for the Grok Bot / Claude relaunch.
+ * Retire old ranking-product paths for the Grok Bot relaunch.
  * 301 only where a real new page exists. 410 for the rest of the old prefixes.
  * Tightly scoped: this function is only invoked for the include list in _routes.json.
  * It must never handle /, /tips/*, /claude/*, /blog/*, /about, assets,
@@ -89,7 +89,7 @@ a{color:#B92E16}
 <body>
 <main>
 <h1>This page was retired.</h1>
-<p>This ranking page is gone. NextAiBreakout is now a Grok Bot tips site, with a separate page for Claude.</p>
+<p>This ranking page is gone. NextAiBreakout is now a Grok Bot tips site.</p>
 <p><a href="/tips/">See current Grok Bot tips</a> · <a href="/">Home</a></p>
 </main>
 </body>
