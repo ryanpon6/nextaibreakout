@@ -71,7 +71,7 @@ def md(text):
     flush(); return "\n".join(out)
 
 PRE_CSS = ("<style>.post pre.prompt{margin:14px 0 26px;padding:16px 18px;background:var(--paper);border:var(--line);border-radius:14px;overflow-x:auto;"
-           "white-space:pre-wrap;overflow-wrap:anywhere}.post pre.prompt code{display:block;padding:0;border:0;background:none;font-size:15px;line-height:1.55;user-select:all}</style>")
+           "white-space:pre-wrap;overflow-wrap:anywhere}.post pre.prompt code{display:block;padding:0;border:0!important;border-radius:0!important;background:none!important;font-size:15px;line-height:1.55;user-select:all}</style>")
 
 def plain(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
