@@ -484,6 +484,17 @@
       "summary": "Grok Build says OpenAI models, including the GPT 6 family, will now be available. One developer says non-Grok models need paid credit. What to check.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/OpenAI/status/2128275305320399293, https://x.com/build/status/2128274521883054094, https://x.com/theo/status/2128310795385840058",
       "seq": 4
+    },
+    {
+      "id": "grok-bot-1-7-saved-logins-routines",
+      "date": "2026-12-04",
+      "title": "Grok Bot 1.7.0 lets routines use your saved logins",
+      "url": "/blog/grok-bot-1-7-saved-logins-routines/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Grok Bot 1.7.0 lets routines use saved logins on the sites they're saved for, opens each routine in its own dialog, and adds side-by-side compare.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/ericzakariasson/status/2128581497754145244, https://x.com/milesdeutscher/status/2128702875236978982",
+      "seq": 2
     }
   ]
 }
