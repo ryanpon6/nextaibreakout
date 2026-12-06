@@ -495,6 +495,17 @@
       "summary": "Grok Bot 1.7.0 lets routines use saved logins on the sites they're saved for, opens each routine in its own dialog, and adds side-by-side compare.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/ericzakariasson/status/2128581497754145244, https://x.com/milesdeutscher/status/2128702875236978982",
       "seq": 2
+    },
+    {
+      "id": "grok-bot-google-voice-number",
+      "date": "2026-12-06",
+      "title": "Give Grok Bot its own free Google Voice number",
+      "url": "/blog/grok-bot-google-voice-number/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "A tip going around X: set up a free Google Voice account and let Grok Bot use that number, so it can text or call you from its own line.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/JasonRickey/status/2129350593210937689",
+      "seq": 1
     }
   ]
 }
