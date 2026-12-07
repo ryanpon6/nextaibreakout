@@ -506,6 +506,17 @@
       "summary": "A tip going around X: set up a free Google Voice account and let Grok Bot use that number, so it can text or call you from its own line.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/JasonRickey/status/2129350593210937689",
       "seq": 1
+    },
+    {
+      "id": "grok-university-free-courses",
+      "date": "2026-12-07",
+      "title": "Grok University opens with 21 free courses on AI agents",
+      "url": "/blog/grok-university-free-courses/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "SpaceXSI opened Grok University in beta: 21 free courses, webinars and articles on going from basic prompts to running a team of AI agents.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2129691375545303187, https://x.com/cb_doge/status/2129895530964869426, https://x.com/agrimsingh/status/2129827127319052424, https://x.com/KatieMiller/status/2129670058100265382, https://x.com/DotComParker/status/2129938891406999717",
+      "seq": 1
     }
   ]
 }
