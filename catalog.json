@@ -517,6 +517,17 @@
       "summary": "SpaceXSI opened Grok University in beta: 21 free courses, webinars and articles on going from basic prompts to running a team of AI agents.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2129691375545303187, https://x.com/cb_doge/status/2129895530964869426, https://x.com/agrimsingh/status/2129827127319052424, https://x.com/KatieMiller/status/2129670058100265382, https://x.com/DotComParker/status/2129938891406999717",
       "seq": 1
+    },
+    {
+      "id": "anthropic-free-claude-courses",
+      "date": "2026-12-08",
+      "title": "Anthropic puts 438 Claude lessons online for free",
+      "url": "/blog/anthropic-free-claude-courses/",
+      "kind": "claude",
+      "type": "news",
+      "summary": "Anthropic's Claude courses are free: 29 courses and 438 lessons on Claude Code, subagents, skills, MCP, the API and evals, with completion badges.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/ZabihullahAtal/status/2129969887938220530, https://x.com/EdgeFillAI/status/2130015104083062955",
+      "seq": 2
     }
   ]
 }
