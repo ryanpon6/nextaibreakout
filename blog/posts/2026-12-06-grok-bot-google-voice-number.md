@@ -7,8 +7,8 @@ slug: "grok-bot-google-voice-number"
 kind: "news"
 story_key: "grokbot-google-voice-number"
 image: "/images/news/2026-12-06-grok-bot-google-voice-number.png"
-image_alt: "Card: Give Grok Bot its own free Google Voice number. Source: J.R. (@JasonRickey) on X."
-sources: "https://x.com/JasonRickey/status/2129350593210937689"
+image_alt: "Card: Give Grok Bot its own free Google Voice number."
+sources: "https://x.com/RyDawg42/status/2129286573976117345"
 seo_title: "Grok Bot tip: its own free Google Voice number"
 keywords: "Grok Bot, Grok Bot Google Voice, Grok Bot phone number, Grok Bot text me, Grok Bot tips, Grok Bot news"
 ---
@@ -17,7 +17,7 @@ A free Google Voice number can give Grok Bot its own phone line to text or call 
 
 The tip took off on X, first from Ryan G and then reposted by others:
 
-> GROK BOT TIP: If you setup a free #GoogleVoice account, you can let Grok Bot use that number. ~ [J.R. (@JasonRickey) on X, Dec 5, 2026](https://x.com/JasonRickey/status/2129350593210937689)
+> GROK BOT TIP: If you setup a free Google Voice account, you can let grok bot use that number. ~ [Ryan G (@RyDawg42) on X, Dec 5, 2026](https://x.com/RyDawg42/status/2129286573976117345)
 
 ## How it works
 
@@ -35,7 +35,7 @@ I haven't set this up myself yet, so I haven't seen Grok Bot send a text or plac
 
 ## Sources
 
-- [J.R. 𝕁ℝ𝕀ℂ𝕂𝔼𝕐 ℙℝ𝕆𝔻𝕌ℂ𝕋𝕀𝕆ℕ𝕊 𝕊𝕋𝕌𝔻𝕀𝕆 (@JasonRickey) on X](https://x.com/JasonRickey/status/2129350593210937689), Dec 5, 2026
+- [Ryan G (@RyDawg42) on X](https://x.com/RyDawg42/status/2129286573976117345), Dec 5, 2026
 
 ## Related Grok Bot tips
 

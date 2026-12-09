@@ -504,7 +504,7 @@
       "kind": "grok",
       "type": "news",
       "summary": "A tip going around X: set up a free Google Voice account and let Grok Bot use that number, so it can text or call you from its own line.",
-      "source": "News post from the daily pipeline. Cited X posts: https://x.com/JasonRickey/status/2129350593210937689",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/RyDawg42/status/2129286573976117345",
       "seq": 1
     },
     {
