@@ -53,7 +53,7 @@ QUESTIONS = [
      "tip": "Ask for sources on anything that matters, then open at least one and check it says what the AI says.",
      "link": "/tips/quality-checker-before-it-reaches-you/", "label": "Quality Checker before it reaches you"},
     {"q": "Have you set custom instructions, memory or projects?", "a": ["No", "Tried it", "For a few things", "For everything"],
-     "tip": "Set custom instructions once. Every chat gets better. Say who you are, how you like answers, and the rules it should always follow.",
+     "tip": "Set custom instructions once, so every chat starts with them. Say who you are, how you like answers, and the rules it should always follow.",
      "link": "/blog/make-your-ai-keep-your-rules/", "label": "Make your AI keep your rules"},
     {"q": "Have you used it on files, photos or screenshots?", "a": ["No", "Once", "Often", "It's routine"],
      "tip": "Next time you'd retype what's on a screen, a receipt or a document, send a screenshot or the file instead.",
@@ -168,7 +168,7 @@ def landing(year):
 <table><thead><tr><th>Score</th><th>Rank</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Your level-up tip comes from the question where you scored lowest. If a few questions tie, it's the first of them. The last question (which fits you best) isn't scored. It only decides whether we show a link for trade businesses.</p>
 <ol>{qlist}</ol>
-<p>{e(HONEST)} Your answers stay in this browser tab and are never sent to a server. The site's Google Analytics counts four anonymous events: quiz started, quiz finished (with the score), a share button tapped, and a follow or tips button tapped. There are no "% of people" numbers here, because we don't have real ones.</p>
+<p>{e(HONEST)} Your answers stay in this browser tab and are never sent to a server. The site's Google Analytics counts four anonymous events: quiz started, quiz finished (with your score and rank), a share button tapped, and a link or button on the page tapped. There are no "% of people" numbers here, because we don't have real ones.</p>
 </section>
 </main>"""
     js = """<script>(function(){var D=%s;%s
