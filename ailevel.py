@@ -96,7 +96,7 @@ CSS = """<style>
 .al-opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .al-opt[aria-pressed=true]{background:var(--sky)}
 .al-link{background:none;border:0;padding:8px 0;min-height:44px;font:700 16px var(--f);color:var(--red-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.al-rank{font-size:clamp(30px,8.4vw,84px);overflow-wrap:normal;word-break:keep-all;line-height:.95;letter-spacing:-.04em;margin:4px 0 6px;outline:none;text-transform:uppercase}
+.al-rank{font-size:clamp(28px,7.4vw,84px);overflow-wrap:normal;word-break:keep-all;line-height:.95;letter-spacing:-.04em;margin:4px 0 6px;outline:none;text-transform:uppercase}
 .al-score{font:800 clamp(26px,4vw,36px)/1 var(--fd);margin:0 0 14px}
 .al-card{display:block;width:100%;height:auto;border:var(--line);border-radius:18px;box-shadow:var(--shadow);background:var(--bg);margin:22px 0 26px}
 .al-tip{background:var(--bg);border:var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px}
