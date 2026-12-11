@@ -174,7 +174,7 @@ def landing(year):
     js = """<script>(function(){var D=%s;%s
 var $=function(i){return document.getElementById(i)};var A=[],step=0,about=null,N=D.qs.length;
 function rk(s){for(var i=0;i<D.ranks.length;i++){var r=D.ranks[i];if(s>=r[0]&&s<=r[1])return r}}
-function top(id){var r=$(id).getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)scrollTo(0,scrollY+r.top-16)}
+function top(id){var r=$(id).getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-16,behavior:'instant'})}
 function show(id){['al-start','al-quiz','al-result'].forEach(function(x){$(x).hidden=(x!==id)})}
 function draw(){var last=step===N,q=last?D.about:D.qs[step];$('al-count').textContent=last?'Last step':'Question '+(step+1)+' of '+N;
 $('al-fill').style.width=(100*step/N)+'%%';$('al-qtext').textContent=q.q;$('al-back').hidden=step===0;$('al-skip').hidden=!last;
