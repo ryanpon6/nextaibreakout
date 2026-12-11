@@ -528,6 +528,17 @@
       "summary": "Anthropic's Claude courses are free: 29 courses and 438 lessons on Claude Code, subagents, skills, MCP, the API and evals, with completion badges.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/ZabihullahAtal/status/2129969887938220530, https://x.com/EdgeFillAI/status/2130015104083062955",
       "seq": 2
+    },
+    {
+      "id": "grok-bot-apple-watch",
+      "date": "2026-12-11",
+      "title": "Grok Bot is now on Apple Watch for voice calls with your bots",
+      "url": "/blog/grok-bot-apple-watch/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Grok Bot now has an Apple Watch app for voice calls with your bots. You need Grok Bot 1.31.0 or later on your iPhone and watchOS 26 or later.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2131129663707898296, https://x.com/TeslaZoa/status/2131305230465699852, https://x.com/bigheadbluehq/status/2131146096181395786",
+      "seq": 2
     }
   ]
 }
