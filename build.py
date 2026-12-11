@@ -422,6 +422,8 @@ def main():
     tips.apply(DIST, t)
     import blog
     blog.apply(DIST, t)
+    import ailevel
+    ailevel.apply(DIST, t)
     # Site feed at /feed.xml (same items as the blog feed; no hourly ranking items).
     blog_rss = os.path.join(DIST, "blog", "rss.xml")
     if os.path.isfile(blog_rss):
