@@ -96,7 +96,7 @@ CSS = """<style>
 .al-opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .al-opt[aria-pressed=true]{background:var(--sky)}
 .al-link{background:none;border:0;padding:8px 0;min-height:44px;font:700 16px var(--f);color:var(--red-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.al-rank{font-size:clamp(44px,9vw,84px);line-height:.95;letter-spacing:-.04em;margin:4px 0 6px;outline:none;text-transform:uppercase}
+.al-rank{font-size:clamp(30px,8.4vw,84px);overflow-wrap:normal;word-break:keep-all;line-height:.95;letter-spacing:-.04em;margin:4px 0 6px;outline:none;text-transform:uppercase}
 .al-score{font:800 clamp(26px,4vw,36px)/1 var(--fd);margin:0 0 14px}
 .al-card{display:block;width:100%;height:auto;border:var(--line);border-radius:18px;box-shadow:var(--shadow);background:var(--bg);margin:22px 0 26px}
 .al-tip{background:var(--bg);border:var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px}
@@ -174,12 +174,13 @@ def landing(year):
     js = """<script>(function(){var D=%s;%s
 var $=function(i){return document.getElementById(i)};var A=[],step=0,about=null,N=D.qs.length;
 function rk(s){for(var i=0;i<D.ranks.length;i++){var r=D.ranks[i];if(s>=r[0]&&s<=r[1])return r}}
+function top(id){var r=$(id).getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)scrollTo(0,scrollY+r.top-16)}
 function show(id){['al-start','al-quiz','al-result'].forEach(function(x){$(x).hidden=(x!==id)})}
 function draw(){var last=step===N,q=last?D.about:D.qs[step];$('al-count').textContent=last?'Last step':'Question '+(step+1)+' of '+N;
 $('al-fill').style.width=(100*step/N)+'%%';$('al-qtext').textContent=q.q;$('al-back').hidden=step===0;$('al-skip').hidden=!last;
 var o=$('al-opts');o.innerHTML='';q.a.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.className='al-opt';
 var lab=last?a[1]:a,sel=last?about===a[0]:A[step]===i;b.textContent=lab;b.setAttribute('aria-pressed',sel?'true':'false');
-b.addEventListener('click',function(){if(last){about=a[0];finish()}else{A[step]=i;step++;draw()}});o.appendChild(b)});$('al-qtext').focus()}
+b.addEventListener('click',function(){if(last){about=a[0];finish()}else{A[step]=i;step++;draw()}});o.appendChild(b)});top('al-quiz');$('al-qtext').focus({preventScroll:true})}
 function finish(){var s=0,lo=0;for(var i=0;i<N;i++){s+=A[i];if(A[i]<A[lo])lo=i}var r=rk(s),url=D.site+'/ai-level/r/'+s;
 $('al-rank').textContent=r[2];$('al-score').textContent=s+' / 30';$('al-meaning').textContent=r[3];
 var c=$('al-card');c.src='/ai-level/cards/'+s+'.png';c.alt=r[2].toUpperCase()+', '+s+' / 30. My AI rank: '+r[2]+". What's yours? "+D.handle+', nextaibreakout.com/ai-level';
@@ -190,7 +191,7 @@ $('al-copy').setAttribute('data-url',url);$('al-copied').textContent='';
 var tb=$('al-tipbox'),tl=$('al-tiplink');tl.innerHTML='';
 if(A[lo]>=3){$('al-tip').textContent='You scored 3 on every question, so there is no tip left to give. Share your card and see who matches you.'}
 else{var q=D.qs[lo];$('al-tip').textContent=q.tip;if(q.link){var a=document.createElement('a');a.href=q.link;a.textContent=q.label;a.setAttribute('data-cta','tip');tl.appendChild(document.createTextNode('Read: '));tl.appendChild(a)}}
-$('al-trade').hidden=about!=='trade';show('al-result');$('al-rank').focus();ev('ai_level_finish',{score:s,rank:r[2]})}
+$('al-trade').hidden=about!=='trade';show('al-result');top('al-result');$('al-rank').focus({preventScroll:true});ev('ai_level_finish',{score:s,rank:r[2]})}
 $('al-go').hidden=false;
 $('al-go').addEventListener('click',function(){A=[];step=0;about=null;show('al-quiz');draw();ev('ai_level_start')});
 $('al-back').addEventListener('click',function(){if(step>0){step--;draw()}});
