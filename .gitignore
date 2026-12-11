@@ -56,6 +56,7 @@ __pycache__/
 !/brand/
 !/brand/**
 !/catalog.py
+!/ailevel.py
 !/catalog.json
 !/CATALOG.md
 !/tools/
