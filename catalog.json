@@ -539,6 +539,17 @@
       "summary": "Grok Bot now has an Apple Watch app for voice calls with your bots. You need Grok Bot 1.31.0 or later on your iPhone and watchOS 26 or later.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2131129663707898296, https://x.com/TeslaZoa/status/2131305230465699852, https://x.com/bigheadbluehq/status/2131146096181395786",
       "seq": 2
+    },
+    {
+      "id": "amd-grok-build-gpu-tools",
+      "date": "2026-12-12",
+      "title": "AMD used Grok Build to write GPU diagnostic tools in about a week",
+      "url": "/blog/amd-grok-build-gpu-tools/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Per posts on X, AMD used Grok Build to write most of the code for its GPU diagnostic tools in 2-3 days, cutting about a month of work to about a week.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/Polymarket/status/2131418229415329935, https://x.com/cb_doge/status/2131414795681509856, https://x.com/testingcatalog/status/2131400820700725514, https://x.com/Baconbrix/status/2131408666138144947",
+      "seq": 1
     }
   ]
 }
