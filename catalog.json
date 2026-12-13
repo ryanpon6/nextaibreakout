@@ -550,6 +550,17 @@
       "summary": "Per posts on X, AMD used Grok Build to write most of the code for its GPU diagnostic tools in 2-3 days, cutting about a month of work to about a week.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/Polymarket/status/2131418229415329935, https://x.com/cb_doge/status/2131414795681509856, https://x.com/testingcatalog/status/2131400820700725514, https://x.com/Baconbrix/status/2131408666138144947",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-5-million-downloads-100-days",
+      "date": "2026-12-13",
+      "title": "Grok Bot passed 5 million Google Play downloads in 100 days",
+      "url": "/blog/grok-bot-5-million-downloads-100-days/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Per posts on X, Grok Bot passed 5 million downloads on Google Play in 100 days, and iPhone linking is now active.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/XFreeze/status/2131815072301453322, https://x.com/Kalshi/status/2131595396174757968, https://x.com/Kevin_Logan/status/2131579504535691656, https://x.com/cb_doge/status/2131581160581120187",
+      "seq": 1
     }
   ]
 }
