@@ -561,6 +561,17 @@
       "summary": "Per posts on X, Grok Bot passed 5 million downloads on Google Play in 100 days, and iPhone linking is now active.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/XFreeze/status/2131815072301453322, https://x.com/Kalshi/status/2131595396174757968, https://x.com/Kevin_Logan/status/2131579504535691656, https://x.com/cb_doge/status/2131581160581120187",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-code-mode-routines",
+      "date": "2026-12-17",
+      "title": "Grok Bot code mode makes routines twice as fast",
+      "url": "/blog/grok-bot-code-mode-routines/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Grok Bot's code mode turns routines into repeatable scripts. The team says they run twice as fast and use 30% fewer tokens on complex tasks.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2132945446033133958, https://x.com/elonmusk/status/2132974018571681861, https://x.com/poteto/status/2132948132262727718, https://x.com/shaoruu/status/2132971486923378850",
+      "seq": 1
     }
   ]
 }
