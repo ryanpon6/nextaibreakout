@@ -572,6 +572,17 @@
       "summary": "Grok Bot's code mode turns routines into repeatable scripts. The team says they run twice as fast and use 30% fewer tokens on complex tasks.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2132945446033133958, https://x.com/elonmusk/status/2132974018571681861, https://x.com/poteto/status/2132948132262727718, https://x.com/shaoruu/status/2132971486923378850",
       "seq": 1
+    },
+    {
+      "id": "grok-4-8-next-week-grok-4-9-roadmap",
+      "date": "2026-12-18",
+      "title": "Grok 4.8 ships next week, with Grok 4.9 in about 3 or 4 weeks",
+      "url": "/blog/grok-4-8-next-week-grok-4-9-roadmap/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says Grok 1.7T releases next week as Grok 4.8, Grok 1.8T follows in about 3 or 4 weeks as Grok 4.9, and 3.6T doubles context length.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2133743338071212488, https://x.com/elonmusk/status/2133751013802668205",
+      "seq": 1
     }
   ]
 }
