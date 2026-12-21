@@ -80,9 +80,70 @@ STATUS_RE = re.compile(r"https://(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})/status/
 
 SYND_CALLS = 0   # embed-endpoint fetches made by this process (flushed into the run metrics)
 
+# ---- X read verification (Ryan approved 2026-12-21: cdn.syndication.twimg.com returns HTTP 403 since Dec 19) ----
+# The routine agent saves its get_posts_by_ids result(s) to STATE/verified-DATE.json. fetch.py --verified-json
+# normalises that into STATE/xverified-DATE.json ({"posts": {id: {...}}}); syndication() then serves posts from
+# that file, so gate.py's G7 re-fetch uses the same X read data. No file = old embed-endpoint behaviour.
+XVERIFIED_MAX_AGE_H = 36
+
+def xverified_path(date):
+    return os.path.join(STATE, f"xverified-{date}.json")
+
+def _xverified():
+    import glob as _g
+    paths = [os.environ["NAB_VERIFIED_CACHE"]] if os.getenv("NAB_VERIFIED_CACHE") else sorted(_g.glob(os.path.join(STATE, "xverified-*.json")))
+    posts, files = {}, []
+    for p in paths:
+        try:
+            if time.time() - os.path.getmtime(p) > XVERIFIED_MAX_AGE_H * 3600: continue
+            d = load(p)
+        except Exception:
+            continue
+        if isinstance(d.get("posts"), dict):
+            posts.update(d["posts"]); files.append(p)
+    return posts, files
+
+def normalize_xreads(objs):
+    """Turn raw X API / MCP get_posts_by_ids responses (or a {"posts": [...]} list, or the normalised cache)
+    into {id: {id, user, name, created_at, text, likes, replies}}. objs: one object or a list of them."""
+    out = {}
+    for o in (objs if isinstance(objs, list) else [objs]):
+        if not isinstance(o, dict): continue
+        if isinstance(o.get("responses"), list):
+            out.update(normalize_xreads(o["responses"])); continue
+        if isinstance(o.get("posts"), dict):
+            for k, v in o["posts"].items():
+                if isinstance(v, dict) and v.get("user"): out[str(k)] = v
+            continue
+        users = {str(u.get("id")): u for u in ((o.get("includes") or {}).get("users") or []) if isinstance(u, dict)}
+        data = o.get("posts") if isinstance(o.get("posts"), list) else o.get("data")
+        if isinstance(data, dict): data = [data]
+        for p in data or []:
+            if not isinstance(p, dict) or not p.get("id"): continue
+            u = users.get(str(p.get("author_id")), {})
+            user = p.get("user") if isinstance(p.get("user"), str) else (p.get("user") or {}).get("screen_name") if isinstance(p.get("user"), dict) else None
+            user = user or p.get("username") or u.get("username")
+            if not user and p.get("url"):
+                m = STATUS_RE.search(p["url"]); user = m.group(1) if m and m.group(1) != "i" else None
+            if not user: continue
+            text = p.get("text", "")
+            for k in ("note_tweet", "note_post"):
+                if isinstance(p.get(k), dict) and p[k].get("text"): text = p[k]["text"]
+            pm = p.get("public_metrics") or {}
+            out[str(p["id"])] = {"id": str(p["id"]), "user": user, "name": p.get("name") or u.get("name") or user,
+                                 "created_at": p.get("created_at"), "text": html.unescape(text),
+                                 "likes": p["likes"] if isinstance(p.get("likes"), int) else int(pm.get("like_count") or 0),
+                                 "replies": p["replies"] if isinstance(p.get("replies"), int) else int(pm.get("reply_count") or 0)}
+    return out
+
 def syndication(pid):
-    """Public, no-auth copy of one X post (the embed endpoint). Returns dict or None. Counted in SYND_CALLS."""
+    """One X post, verified. Serves it from the X read cache (xverified-DATE.json, see above) when one is
+    fresh; otherwise the public, no-auth embed endpoint. Returns dict or None. Counted in SYND_CALLS."""
     global SYND_CALLS
+    posts, files = _xverified()
+    if files:
+        v = posts.get(str(pid))
+        return dict(v) if v and v.get("user") and v.get("created_at") else None
     SYND_CALLS += 1
     try:
         tok = _token(int(pid))

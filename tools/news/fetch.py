@@ -3,7 +3,9 @@
 
 Input  candidates-YYYY-MM-DD.json in $NAB_NEWS_STATE, written by the routine's agent from Grok Bot's public X
        read tools (namespace "x": search_news, search_posts_all, get_posts_by_ids). Format: see README.md.
-Work   re-reads every post from X's public embed endpoint (no login, no X API spend), keeps posts it could
+Work   verifies every post from the routine agent's saved X reads (get_posts_by_ids -> verified-DATE.json,
+       --verified-json; Ryan 2026-12-21, the embed endpoint returns HTTP 403 since Dec 19), or, when no such
+       file is given or present, re-reads it from X's public embed endpoint. Keeps posts it could
        verify, drops anything already in trend-log.md or an existing site post, applies the 24h window and a
        notability bar, and ranks Grok Bot stories above Claude stories.
 Output story-YYYY-MM-DD.json with the picked story and the verified post text the gate checks quotes against.
@@ -14,7 +16,13 @@ Exit   0 = a story was picked (X or lesson) · 10 = quiet day (no X story and no
 Cost   every run starts a fresh run record (news/metrics-DATE.json) with the agent's X read count
        (--x-reads N, or "x_reads" in the candidates file) and this script's embed fetches. A quiet day or bad
        input also appends its row to autopost-cost.jsonl here (dry runs: news/dryrun/).
-Usage  fetch.py [--date YYYY-MM-DD] [--candidates PATH] [--log-trends] [--x-reads N] [--dry-run]"""
+Usage  fetch.py [--date YYYY-MM-DD] [--candidates PATH] [--log-trends] [--x-reads N] [--dry-run]
+                [--verified-json PATH] [--list-ids]
+       --list-ids: print every candidate post id (comma separated, for 1 or 2 get_posts_by_ids calls) and exit.
+       --verified-json PATH: posts fetched by the agent with the X read tools (raw get_posts_by_ids JSON, a list
+       of such responses, {"responses": [...]}, or {"posts": [...]}). Default when omitted: STATE/verified-DATE.json
+       if it exists. The normalised copy goes to STATE/xverified-DATE.json (dry runs: STATE/dryrun/), which
+       gate.py's G7 re-fetch reads too."""
 import argparse, datetime as dt, glob, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nc, lessons
@@ -44,9 +52,35 @@ def main():
     ap.add_argument("--log-trends", action="store_true", help="append today's scan to trend-log.md")
     ap.add_argument("--x-reads", type=int, help="X tool reads the routine agent made (else candidates 'x_reads')")
     ap.add_argument("--dry-run", action="store_true", help="cost row and run record go to news/dryrun/")
+    ap.add_argument("--verified-json", help="posts saved from the X read tools (default STATE/verified-DATE.json if present)")
+    ap.add_argument("--list-ids", action="store_true", help="print the candidate post ids, comma separated, and exit")
     a = ap.parse_args()
     if a.dry_run: os.environ["NAB_DRYRUN"] = "1"
+    if a.list_ids:
+        try:
+            c = nc.load(a.candidates or nc.path("candidates", a.date))
+            ids = list(dict.fromkeys(str(i) for s in c["stories"] for i in s.get("post_ids", []) if str(i).isdigit()))
+        except Exception as e:
+            print(f"BAD INPUT: {e.__class__.__name__}"); return 2
+        print(",".join(ids)); print(f"{len(ids)} unique post ids", file=sys.stderr); return 0
     rc = run(a); return rc
+
+def load_verified(a):
+    """Returns (source path or None, error or None). Writes the normalised cache nc.syndication() reads."""
+    src = a.verified_json or nc.path("verified", a.date)
+    cache = os.path.join(nc.drydir(), f"xverified-{a.date}.json") if a.dry_run else nc.xverified_path(a.date)
+    if not os.path.exists(src):
+        if a.verified_json: return src, "file not found"
+        return None, None
+    try:
+        posts = nc.normalize_xreads(nc.load(src))
+    except Exception as e:
+        return src, f"unreadable ({e.__class__.__name__})"
+    if not posts: return src, "no posts with an author found"
+    if a.dry_run: os.makedirs(nc.drydir(), exist_ok=True)
+    nc.save(cache, {"date": a.date, "source": src, "saved_at": nc.now().isoformat(timespec="seconds"), "posts": posts})
+    os.environ["NAB_VERIFIED_CACHE"] = cache
+    return src, None
 
 def run(a):
     t0 = time.time()
@@ -57,6 +91,11 @@ def run(a):
         return rc
     xr = None
     nc.metrics_update(a.date, reset=True, start_ts=t0, x_reads_agent=a.x_reads, syndication_fetches=0)
+    vsrc, verr = load_verified(a)
+    if verr:
+        print(f"BAD INPUT verified posts {vsrc}: {verr}"); return done(2, "failed:fetch", f"bad verified json {verr}")
+    via = f"X reads ({os.path.basename(vsrc)})" if vsrc else "public embed endpoint"
+    print(f"VERIFY via {via}")
     src = a.candidates or nc.path("candidates", a.date)
     try:
         c = nc.load(src); stories = c["stories"]; assert isinstance(stories, list)
@@ -76,7 +115,7 @@ def run(a):
         for pid in dict.fromkeys(str(i) for i in s.get("post_ids", [])):
             if not pid.isdigit(): continue
             v = nc.syndication(pid)
-            if not v or not v["user"]: log.append(f"{key}: {pid} not verifiable on the public embed endpoint, dropped"); continue
+            if not v or not v["user"]: log.append(f"{key}: {pid} not verifiable via {via}, dropped"); continue
             v["url"] = f"https://x.com/{v['user']}/status/{v['id']}"
             v["team"] = v["user"].lower() in TEAM
             posts.append(v)
