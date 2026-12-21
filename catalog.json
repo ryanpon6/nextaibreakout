@@ -583,6 +583,17 @@
       "summary": "Elon Musk says Grok 1.7T releases next week as Grok 4.8, Grok 1.8T follows in about 3 or 4 weeks as Grok 4.9, and 3.6T doubles context length.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2133743338071212488, https://x.com/elonmusk/status/2133751013802668205",
       "seq": 1
+    },
+    {
+      "id": "grokbot-revenue-or-data-rule",
+      "date": "2026-12-21",
+      "title": "Elon Musk sets a break-even or data rule for Grok Bot usage limits",
+      "url": "/blog/grokbot-revenue-or-data-rule/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says Grok Bot usage limits follow one principle: revenue must be at least break even, or the user must allow Grok to train on the data.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2134430783687499789, https://x.com/elonmusk/status/2134671113447731499",
+      "seq": 1
     }
   ]
 }
