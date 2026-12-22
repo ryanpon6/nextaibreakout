@@ -594,6 +594,17 @@
       "summary": "Elon Musk says Grok Bot usage limits follow one principle: revenue must be at least break even, or the user must allow Grok to train on the data.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2134430783687499789, https://x.com/elonmusk/status/2134671113447731499",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-code-mode-outlook-teams-carplay-and-bot-transfer",
+      "date": "2026-12-22",
+      "title": "Grok Bot adds Code Mode, Outlook, Teams, CarPlay, and bot transfers",
+      "url": "/blog/grok-bot-code-mode-outlook-teams-carplay-and-bot-transfer/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "New Grok Bot updates include Code Mode, Outlook, Teams, voice screen sharing, and Apple CarPlay, while Elon Musk noted bot-to-bot transfer.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2134817823499456965, https://x.com/mattyp/status/2135072420901888248, https://x.com/GuyDealership/status/2135111593159450795, https://x.com/erkamyaman_ng/status/2134918995296108965, https://x.com/teslaownersSV/status/2135246820578386162",
+      "seq": 1
     }
   ]
 }
