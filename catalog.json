@@ -605,6 +605,17 @@
       "summary": "New Grok Bot updates include Code Mode, Outlook, Teams, voice screen sharing, and Apple CarPlay, while Elon Musk noted bot-to-bot transfer.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2134817823499456965, https://x.com/mattyp/status/2135072420901888248, https://x.com/GuyDealership/status/2135111593159450795, https://x.com/erkamyaman_ng/status/2134918995296108965, https://x.com/teslaownersSV/status/2135246820578386162",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-doubles-weekly-usage-limits-for-the-holidays",
+      "date": "2026-12-23",
+      "title": "Grok Bot doubles weekly usage limits for the holidays",
+      "url": "/blog/grok-bot-doubles-weekly-usage-limits-for-the-holidays/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Grok Bot doubled weekly usage limits for all users over the holidays, while X users spotted a one-time limit reset option tied to data sharing.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2135511441415491678, https://x.com/SamSokolin/status/2135513537610936614, https://x.com/larsencc/status/2135512877402673603, https://x.com/parker__conrad/status/2135513759556997275, https://x.com/testingcatalog/status/2135709944183701742",
+      "seq": 2
     }
   ]
 }
