@@ -616,6 +616,17 @@
       "summary": "Grok Bot doubled weekly usage limits for all users over the holidays, while X users spotted a one-time limit reset option tied to data sharing.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/bot/status/2135511441415491678, https://x.com/SamSokolin/status/2135513537610936614, https://x.com/larsencc/status/2135512877402673603, https://x.com/parker__conrad/status/2135513759556997275, https://x.com/testingcatalog/status/2135709944183701742",
       "seq": 2
+    },
+    {
+      "id": "claude-iphone-lock-screen-widgets-opus-5-6",
+      "date": "2026-12-24",
+      "title": "Claude Adds Lock Screen, Control Center, and Action Button Widgets",
+      "url": "/blog/claude-iphone-lock-screen-widgets-opus-5-6/",
+      "kind": "claude",
+      "type": "news",
+      "summary": "Claude widgets now support Opus 5.6 styling, custom settings like city or °F/°C, and iPhone Lock Screen, Control Center, and Action button placement.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/claudeai/status/2132534213522149429, https://x.com/claudeai/status/2135828725987987575, https://x.com/Langerius/status/2135829716900708670",
+      "seq": 2
     }
   ]
 }
