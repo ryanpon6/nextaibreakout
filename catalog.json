@@ -627,6 +627,17 @@
       "summary": "Claude widgets now support Opus 5.6 styling, custom settings like city or °F/°C, and iPhone Lock Screen, Control Center, and Action button placement.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/claudeai/status/2132534213522149429, https://x.com/claudeai/status/2135828725987987575, https://x.com/Langerius/status/2135829716900708670",
       "seq": 2
+    },
+    {
+      "id": "grok-4-8-switches-to-1-8t-looped-model",
+      "date": "2026-12-25",
+      "title": "Grok 4.8 Switches to a 1.8T Looped Model After Beating the 1.7T Build",
+      "url": "/blog/grok-4-8-switches-to-1-8t-looped-model/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says Grok 4.8 uses the 1.8T looped model now in RL after beating the 1.7T build, while a 3.6T looped teacher trains for about 20 days.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2136222634945790377, https://x.com/elonmusk/status/2135246488980639990, https://x.com/superalesha/status/2136332840761704721",
+      "seq": 2
     }
   ]
 }
