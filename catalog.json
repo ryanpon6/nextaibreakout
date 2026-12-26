@@ -638,6 +638,17 @@
       "summary": "Elon Musk says Grok 4.8 uses the 1.8T looped model now in RL after beating the 1.7T build, while a 3.6T looped teacher trains for about 20 days.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2136222634945790377, https://x.com/elonmusk/status/2135246488980639990, https://x.com/superalesha/status/2136332840761704721",
       "seq": 2
+    },
+    {
+      "id": "spacex-3-6t-ai-model-training-stack",
+      "date": "2026-12-26",
+      "title": "SpaceX Trains a 3.6T AI Model in ~20 Days on 220k GB300s",
+      "url": "/blog/spacex-3-6t-ai-model-training-stack/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says SpaceX trains a 3.6T model in ~20 days on 220k GB300s using a C/C++ stack and Starlink networking, down from over 6 months on JAX.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2136508265571721228, https://x.com/elonmusk/status/2136565993875100110, https://x.com/elonmusk/status/2136553813024854368",
+      "seq": 1
     }
   ]
 }
