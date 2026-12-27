@@ -649,6 +649,17 @@
       "summary": "Elon Musk says SpaceX trains a 3.6T model in ~20 days on 220k GB300s using a C/C++ stack and Starlink networking, down from over 6 months on JAX.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2136508265571721228, https://x.com/elonmusk/status/2136565993875100110, https://x.com/elonmusk/status/2136553813024854368",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-benchmarks-baby-grok-workflow",
+      "date": "2026-12-27",
+      "title": "Elon Musk Points to New Grok Gains and Calls 500B Baby Grok Insanely Fast",
+      "url": "/blog/grok-bot-benchmarks-baby-grok-workflow/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says the 500B Baby Grok is insanely fast and notes gains past the last AA benchmarks as builders share 2-bot Grok Bot workflows.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2137052839180681674, https://x.com/elonmusk/status/2136952730593948051, https://x.com/elonmusk/status/2137056991436538192, https://x.com/petergyang/status/2136993938712174894, https://x.com/thegreatola/status/2137141464572305650",
+      "seq": 1
     }
   ]
 }
