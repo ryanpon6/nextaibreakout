@@ -660,6 +660,17 @@
       "summary": "Elon Musk says the 500B Baby Grok is insanely fast and notes gains past the last AA benchmarks as builders share 2-bot Grok Bot workflows.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2137052839180681674, https://x.com/elonmusk/status/2136952730593948051, https://x.com/elonmusk/status/2137056991436538192, https://x.com/petergyang/status/2136993938712174894, https://x.com/thegreatola/status/2137141464572305650",
       "seq": 1
+    },
+    {
+      "id": "grok-bot-ai-work-teams",
+      "date": "2026-12-28",
+      "title": "Users Turn Grok Bot Into Work Teams for Tough Jobs",
+      "url": "/blog/grok-bot-ai-work-teams/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk urges users to treat Grok Bot like a super smart employee, as people share a $900 insurance win and 30-minute content bot teams.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2137416651914317937, https://x.com/aaronburnett/status/2137274981579170274, https://x.com/aiedge_/status/2137407443101466645, https://x.com/_sgarbini/status/2137481599713521677",
+      "seq": 2
     }
   ]
 }
