@@ -671,6 +671,17 @@
       "summary": "Elon Musk urges users to treat Grok Bot like a super smart employee, as people share a $900 insurance win and 30-minute content bot teams.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2137416651914317937, https://x.com/aaronburnett/status/2137274981579170274, https://x.com/aiedge_/status/2137407443101466645, https://x.com/_sgarbini/status/2137481599713521677",
       "seq": 2
+    },
+    {
+      "id": "grok-build-three-core-skills-projects",
+      "date": "2026-12-29",
+      "title": "Lauren Tan Runs Multi-Project Grok Build Teams on 3 Core Skills",
+      "url": "/blog/grok-build-three-core-skills-projects/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Lauren Tan shared her Grok Build setup: one coordinator Project managing 2 others with 4 teammates, backed by 3 skills and mechanical checks.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/poteto/status/2137630422595231887, https://x.com/poteto/status/2137749795133354178",
+      "seq": 1
     }
   ]
 }
