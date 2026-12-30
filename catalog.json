@@ -682,6 +682,17 @@
       "summary": "Lauren Tan shared her Grok Build setup: one coordinator Project managing 2 others with 4 teammates, backed by 3 skills and mechanical checks.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/poteto/status/2137630422595231887, https://x.com/poteto/status/2137749795133354178",
       "seq": 1
+    },
+    {
+      "id": "t3-code-subs-via-grok-bot-mcp",
+      "date": "2026-12-30",
+      "title": "Theo: T3 Code and Your Coding Subs Can Run Through Grok Bot",
+      "url": "/blog/t3-code-subs-via-grok-bot-mcp/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Theo says T3 Code and all your coding subscriptions can run through Grok Bot over MCP, with setup at ~4 clicks. Lee Robinson is testing Grok 4.8.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/leerob/status/2138091427443749220, https://x.com/theo/status/2137803098911539676",
+      "seq": 2
     }
   ]
 }
