@@ -693,6 +693,17 @@
       "summary": "Theo says T3 Code and all your coding subscriptions can run through Grok Bot over MCP, with setup at ~4 clicks. Lee Robinson is testing Grok 4.8.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/leerob/status/2138091427443749220, https://x.com/theo/status/2137803098911539676",
       "seq": 2
+    },
+    {
+      "id": "grok-5-beta-select-users",
+      "date": "2026-12-31",
+      "title": "Elon Musk Names the New Grok Model Grok 5 and Opens a Limited Beta",
+      "url": "/blog/grok-5-beta-select-users/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "Elon Musk says the new Grok model is now called Grok 5 after beating public frontier models on some Tesla and SpaceX engineering benchmarks.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2138440381725319215, https://x.com/elonmusk/status/2138475914967330927",
+      "seq": 2
     }
   ]
 }
