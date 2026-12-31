@@ -309,7 +309,11 @@ def about_page(year):
         "@graph": [
             {"@type": "AboutPage", "name": "About this site", "url": url, "description": ABOUT_DESC,
              "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE + "/"}},
-            {"@type": "Organization", "name": BRAND, "url": SITE + "/", "logo": SITE + OG_DEFAULT, "sameAs": [X_URL]},
+            {"@type": "Organization", "name": BRAND, "url": SITE + "/", "logo": SITE + OG_DEFAULT, "sameAs": [X_URL],
+             "founder": {"@id": SITE + "/about#ryan"}},
+            {"@type": "Person", "@id": SITE + "/about#ryan", "name": "Ryan Pon", "url": "https://theryanpon.com",
+             "homeLocation": {"@type": "Place", "name": "Edmonton, Alberta"},
+             "sameAs": ["https://theryanpon.com", X_URL]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "About", "item": url},
@@ -322,8 +326,13 @@ def about_page(year):
 <p class="note" style="margin:0 0 18px">a regular user, not a coder</p>
 <p>NextAiBreakout is a Grok Bot tips site, with the real build behind each tip.</p>
 
+<h2>Who {circ("I am")}</h2>
+<p>I'm Ryan Pon. I run a landscaping company in Edmonton, and I've spent 17 years in landscaping, from residential yards to full development projects.</p>
+<p>I'm not a coder. I build this site and the tools behind my business with Grok Bot, and I only share what's worked for me.</p>
+<p>More about me at <a href="https://theryanpon.com" rel="me noopener" target="_blank">theryanpon.com</a>, and I post on X as <a href="{X_URL}" rel="me noopener" target="_blank">{X_HANDLE}</a>.</p>
+
 <h2>Why I {circ("built this")}</h2>
-<p>I have always loved computers, AI, and code. I am not a coder. I run my own company, and I built this website while automating my work with Grok and other AI tools.</p>
+<p>I have always loved computers, AI, and code. I run my own company, and I built this website while automating my work with Grok and other AI tools.</p>
 <p>That is the point of the site. I am a regular user, and I can still produce work that companies pay specialists to do. I replaced about 10 years of Squarespace by building my company site myself. My brother and I built an Android app in a day with a team of Grok Bots.</p>
 <p>I hope it gets you to try it. You may build something you did not think you could, with Grok.</p>
 
