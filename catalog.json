@@ -715,6 +715,17 @@
       "summary": "Elon Musk says Grok 5 is not nerfed for AI work, and SpaceX says it beats other frontier models on its own SpaceX and Tesla engineering benchmarks.",
       "source": "News post from the daily pipeline. Cited X posts: https://x.com/elonmusk/status/2138751939575746665, https://x.com/SpaceXSI/status/2138737888007487986",
       "seq": 1
+    },
+    {
+      "id": "grok-5-pokemon-fan-game-in-browser",
+      "date": "2027-01-02",
+      "title": "Grok 5 Pokémon Fan Game Runs in the Browser",
+      "url": "/blog/grok-5-pokemon-fan-game-in-browser/",
+      "kind": "grok",
+      "type": "news",
+      "summary": "A fan ran Grok 5 overnight and built a new Pokémon game that plays in the browser. Then a builder said he is stopping after his YouTube video was removed.",
+      "source": "News post from the daily pipeline. Cited X posts: https://x.com/ashen_one/status/2139216476007522509, https://x.com/Nexoxh/status/2139172266755907978",
+      "seq": 2
     }
   ]
 }
